@@ -1,0 +1,28 @@
+{
+  "_note": "Acceptance cases from the implementation brief. The test runs the real PDFs and workbook through the pipeline and checks these.",
+  "cases": [
+    {"file": "Invoices/AR-401.pdf", "recommendation": "READY_FOR_APPROVAL", "total": "12744.00",
+     "expect": [{"rule_code": "FUEL_CAP", "outcome": "PASS", "message_contains": "exactly at the 8% cap"}]},
+    {"file": "Invoices/AR-401_copy.pdf", "recommendation": "HUMAN_REVIEW", "linked_to": "Invoices/AR-401.pdf",
+     "expect": [{"rule_code": "DUPLICATE", "outcome": "NEEDS_INFO"}]},
+    {"file": "Invoices/BL-118.pdf", "recommendation": "HUMAN_REVIEW",
+     "expect": [{"rule_code": "QTY_MATCH", "outcome": "NEEDS_INFO", "message_contains": "Billed 20 units, receiver recorded 18. 2 damaged"}]},
+    {"file": "Invoices/CT-550.pdf", "recommendation": "HUMAN_REVIEW",
+     "expect": [{"rule_code": "UNIT_PRICE", "outcome": "NEEDS_INFO", "message_contains": "₹550.00 per unit versus ₹500.00", "request_contains": "signed PO amendment"}]},
+    {"file": "Invoices/DF-220.pdf", "recommendation": "DISPUTE_RECOMMENDED",
+     "expect": [{"rule_code": "FUEL_CAP", "outcome": "ISSUE", "difference": "600.00", "message_contains": "₹3,000.00 fuel billed against a ₹2,400.00 cap"}]},
+    {"file": "Invoices/EC-944.pdf", "recommendation": "DISPUTE_RECOMMENDED",
+     "expect": [{"rule_code": "SLA_DELAY", "outcome": "ISSUE", "difference": "800.00", "message_contains": "24 h 20 min late. Carrier recorded 23 h 50 min"}]},
+    {"file": "Invoices/FM-071.pdf", "recommendation": "HUMAN_REVIEW",
+     "expect": [{"rule_code": "EXTRA_CHARGE", "outcome": "NEEDS_INFO", "difference": "1800.00", "request_contains": "₹1,800.00 waiting fee"}]},
+    {"file": "Invoices/GP-332.pdf", "recommendation": "DISPUTE_RECOMMENDED",
+     "expect": [{"rule_code": "GST_RATE", "outcome": "ISSUE", "difference": "-106.00", "message_contains": "₹2,810.00 GST billed versus ₹2,916.00 expected on ₹16,200.00"}]},
+    {"file": "Invoices/HL-810.pdf", "recommendation": "HUMAN_REVIEW",
+     "expect": [{"rule_code": "SLA_DELAY", "outcome": "NEEDS_INFO", "difference": "480.00", "request_contains": "written customer approval"}]},
+    {"file": "Invoices/IF-209.pdf", "recommendation": "HUMAN_REVIEW",
+     "expect": [{"rule_code": "QTY_MATCH", "outcome": "NEEDS_INFO", "message_contains": "Billed 50 units, receiver recorded 48", "request_contains": "disposition or credit record"}]},
+    {"file": "Invoices/JE-045.pdf", "recommendation": "HUMAN_REVIEW",
+     "expect": [{"rule_code": "QTY_MATCH", "outcome": "NEEDS_INFO", "request_contains": "proof of delivery"},
+                {"rule_code": "SLA_DELAY", "outcome": "NEEDS_INFO", "request_contains": "proof of delivery"}]}
+  ]
+}
